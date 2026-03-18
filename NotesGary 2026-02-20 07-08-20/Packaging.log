@@ -1,0 +1,172 @@
+2026-02-20 15:08:17 +0000  Initial pipeline context: <IDEDistributionProcessingPipelineContext: 0x9029b8000; archive(resolved)="<IDEArchive: 0x920549810>", distributionTask(resolved)="2", distributionDestination(resolved)="1", distributionMethod(resolved)="<IDEDistributionMethodDevelopmentSigned: 0x9350633c0>", team(resolved)="<IDEProvisioningDisambiguatableBasicTeam: 0x90c1b9380; teamID='5BL65VP9DR', teamName='Gary Makinson', teamType='Individual', username='pixeldreamerapp@proton.me', isFreeProvisioningTeam='0'>">
+	Chain (16, self inclusive):
+	<IDEDistributionProcessingPipelineContext: 0x9029b8000; archive = "<IDEArchive: 0x920549810>", distributionMethod="<IDEDistributionMethodDevelopmentSigned: 0x9350633c0>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x90c1b9380; teamID='5BL65VP9DR', teamName='Gary Makinson', teamType='Individual', username='pixeldreamerapp@proton.me', isFreeProvisioningTeam='0'>">
+	<IDEDistributionProcessingPipelineContext: 0x9029b8900; archive = "<IDEArchive: 0x920549810>", distributionMethod="<IDEDistributionMethodDevelopmentSigned: 0x9350633c0>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x90c1b9380; teamID='5BL65VP9DR', teamName='Gary Makinson', teamType='Individual', username='pixeldreamerapp@proton.me', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x9305b8780; archive = "<IDEArchive: 0x920549810>", distributionMethod="<IDEDistributionMethodDevelopmentSigned: 0x9350633c0>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x90c1b9380; teamID='5BL65VP9DR', teamName='Gary Makinson', teamType='Individual', username='pixeldreamerapp@proton.me', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x9305ba800; archive = "<IDEArchive: 0x920549810>", distributionMethod="<IDEDistributionMethodDevelopmentSigned: 0x9350633c0>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x90c1b9380; teamID='5BL65VP9DR', teamName='Gary Makinson', teamType='Individual', username='pixeldreamerapp@proton.me', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x9305b9400; archive = "<IDEArchive: 0x920549810>", distributionMethod="<IDEDistributionMethodDevelopmentSigned: 0x9350633c0>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x90c1b9380; teamID='5BL65VP9DR', teamName='Gary Makinson', teamType='Individual', username='pixeldreamerapp@proton.me', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x947f7a800; archive = "<IDEArchive: 0x920549810>", distributionMethod="<IDEDistributionMethodDevelopmentSigned: 0x9350633c0>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x90c1b9380; teamID='5BL65VP9DR', teamName='Gary Makinson', teamType='Individual', username='pixeldreamerapp@proton.me', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x943012300; archive = "<IDEArchive: 0x920549810>", distributionMethod="<IDEDistributionMethodDevelopmentSigned: 0x9350633c0>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x90c1b9380; teamID='5BL65VP9DR', teamName='Gary Makinson', teamType='Individual', username='pixeldreamerapp@proton.me', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x930565680; archive = "<IDEArchive: 0x920549810>", distributionMethod="<IDEDistributionMethodDevelopmentSigned: 0x9350633c0>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x90c1b9380; teamID='5BL65VP9DR', teamName='Gary Makinson', teamType='Individual', username='pixeldreamerapp@proton.me', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x930564a00; archive = "<IDEArchive: 0x920549810>", distributionMethod="<IDEDistributionMethodDevelopmentSigned: 0x9350633c0>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x90c1b9380; teamID='5BL65VP9DR', teamName='Gary Makinson', teamType='Individual', username='pixeldreamerapp@proton.me', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x930564000; archive = "<IDEArchive: 0x920549810>", distributionMethod="<IDEDistributionMethodDevelopmentSigned: 0x9350633c0>", team="(null)">
+	<IDEDistributionContext: 0x930565b80; archive = "<IDEArchive: 0x920549810>", distributionMethod="<IDEDistributionMethodDevelopmentSigned: 0x9350633c0>", team="(null)">
+	<IDEDistributionContext: 0x930565e00; archive = "<IDEArchive: 0x920549810>", distributionMethod="<IDEDistributionMethodDevelopmentSigned: 0x9350633c0>", team="(null)">
+	<IDEDistributionContext: 0x930565400; archive = "<IDEArchive: 0x920549810>", distributionMethod="<IDEDistributionMethodDevelopmentSigned: 0x9350633c0>", team="(null)">
+	<IDEDistributionContext: 0x943012580; archive = "<IDEArchive: 0x920549810>", distributionMethod="(null)", team="(null)">
+	<IDEDistributionContext: 0x924ff3c00; archive = "<IDEArchive: 0x920549810>", distributionMethod="(null)", team="(null)">
+	<IDEDistributionContext: 0x924ff2a80; archive = "<IDEArchive: 0x920549810>", distributionMethod="(null)", team="(null)">
+</IDEDistributionProcessingPipelineContext: 0x9029b8000>
+2026-02-20 15:08:17 +0000  Processing step: IDEDistributionCreateDestRootStep
+2026-02-20 15:08:17 +0000  Processing step: IDEDistributionCopyItemStep
+2026-02-20 15:08:17 +0000  Running /usr/bin/ditto '-V' '/Users/deepfreeze/Library/Developer/Xcode/Archives/2026-02-20/NotesGary 2026-02-20, 7.07 AM.xcarchive/Products/Applications/NotesGary.app' '/var/folders/8_/kbfq8rvn1k3d80hzpp6z6psr0000gn/T/XcodeDistPipeline.~~~1BfRWF/Root/Payload/NotesGary.app'
+2026-02-20 15:08:17 +0000  >>> Copying /Users/deepfreeze/Library/Developer/Xcode/Archives/2026-02-20/NotesGary 2026-02-20, 7.07 AM.xcarchive/Products/Applications/NotesGary.app 
+2026-02-20 15:08:17 +0000  
+2026-02-20 15:08:17 +0000  copying file ./_CodeSignature/CodeResources ... 
+2026-02-20 15:08:17 +0000  2775 bytes for ./_CodeSignature/CodeResources
+2026-02-20 15:08:17 +0000  copying file ./NotesGary ... 
+2026-02-20 15:08:17 +0000  302336 bytes for ./NotesGary
+2026-02-20 15:08:17 +0000  copying file ./AppIcon60x60@2x.png ... 
+2026-02-20 15:08:17 +0000  10314 bytes for ./AppIcon60x60@2x.png
+2026-02-20 15:08:17 +0000  copying file ./Assets.car ... 
+2026-02-20 15:08:17 +0000  6806584 bytes for ./Assets.car
+2026-02-20 15:08:17 +0000  copying file ./AppIcon76x76@2x~ipad.png ... 
+16332 bytes for ./AppIcon76x76@2x~ipad.png
+copying file ./embedded.mobileprovision ... 
+2026-02-20 15:08:17 +0000  44217 bytes for ./embedded.mobileprovision
+2026-02-20 15:08:17 +0000  copying file ./Info.plist ... 
+2026-02-20 15:08:17 +0000  1519 bytes for ./Info.plist
+2026-02-20 15:08:17 +0000  copying file ./PkgInfo ... 
+2026-02-20 15:08:17 +0000  8 bytes for ./PkgInfo
+2026-02-20 15:08:17 +0000  /usr/bin/ditto exited with 0
+2026-02-20 15:08:17 +0000  Processing step: IDEDistributionEmbedProfileStep
+2026-02-20 15:08:17 +0000  Processing step: IDEDistributionInfoPlistStep
+2026-02-20 15:08:17 +0000  Skipping step: IDEDistributionInfoPlistStep because it said so
+2026-02-20 15:08:17 +0000  Processing step: IDEDistributionAppThinningPlistStep
+2026-02-20 15:08:17 +0000  Skipping step: IDEDistributionAppThinningPlistStep because it said so
+2026-02-20 15:08:17 +0000  Processing step: IDEDistributionSymbolsStep
+2026-02-20 15:08:17 +0000  Skipping step: IDEDistributionSymbolsStep because it said so
+2026-02-20 15:08:17 +0000  Processing step: IDEDistributionAppThinningStep
+2026-02-20 15:08:17 +0000  Skipping step: IDEDistributionAppThinningStep because it said so
+2026-02-20 15:08:17 +0000  Processing step: IDEDistributionArchThinningStep
+2026-02-20 15:08:17 +0000  Archs to thin for item /Users/deepfreeze/Library/Developer/Xcode/Archives/2026-02-20/NotesGary 2026-02-20, 7.07 AM.xcarchive/Products/Applications/NotesGary.app are []
+2026-02-20 15:08:17 +0000  Processing step: IDEDistributionODRStep
+2026-02-20 15:08:17 +0000  Processing step: IDEDistributionStripXattrsStep
+2026-02-20 15:08:17 +0000  Skipping stripping extended attributes because the codesign step will strip them.
+2026-02-20 15:08:17 +0000  Processing step: IDEDistributionCodesignStep
+2026-02-20 15:08:17 +0000  Entitlements for <IDEDistributionItem: 0x92583c720; bundleID='ravelight.NotesGary', path='<DVTFilePath:0x92757aee0:'/Users/deepfreeze/Library/Developer/Xcode/Archives/2026-02-20/NotesGary 2026-02-20, 7.07 AM.xcarchive/Products/Applications/NotesGary.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x92583e940; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0x90e862ac0; name='Apple Development: Gary Makinson (2384NMCZP7)', hash='2F8EE6D779DC8A1F852DF13ECDC3B1D2F83F693B', serialNumber='3A5A56727799CA645F609DC3901374B', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2026-02-20 12:43:51 +0000''>', entitlements='{
+    "application-identifier" = "5BL65VP9DR.ravelight.NotesGary";
+    "aps-environment" = development;
+    "com.apple.developer.icloud-container-identifiers" =     (
+        "iCloud.ravelight.NotesGary"
+    );
+    "com.apple.developer.icloud-services" =     (
+        CloudKit
+    );
+    "com.apple.developer.team-identifier" = 5BL65VP9DR;
+    "com.apple.developer.ubiquity-kvstore-identifier" = "5BL65VP9DR.ravelight.NotesGary";
+    "get-task-allow" = 1;
+}', teamID='5BL65VP9DR', identifier='ravelight.NotesGary', executablePath='<DVTFilePath:0x9275783c0:'/Users/deepfreeze/Library/Developer/Xcode/Archives/2026-02-20/NotesGary 2026-02-20, 7.07 AM.xcarchive/Products/Applications/NotesGary.app/NotesGary'>', hardenedRuntime='0'>'>: {
+    "application-identifier" = "5BL65VP9DR.ravelight.NotesGary";
+    "aps-environment" = development;
+    "com.apple.developer.icloud-container-environment" = Development;
+    "com.apple.developer.icloud-container-identifiers" =     (
+        "iCloud.ravelight.NotesGary"
+    );
+    "com.apple.developer.icloud-services" =     (
+        CloudKit
+    );
+    "com.apple.developer.team-identifier" = 5BL65VP9DR;
+    "com.apple.developer.ubiquity-kvstore-identifier" = "5BL65VP9DR.ravelight.NotesGary";
+    "get-task-allow" = 1;
+}
+2026-02-20 15:08:17 +0000  Associated App Clip Identifiers Filter: Skipping because "com.apple.developer.associated-appclip-app-identifiers" is not present
+2026-02-20 15:08:17 +0000  Entitlements for <IDEDistributionItem: 0x92583c720; bundleID='ravelight.NotesGary', path='<DVTFilePath:0x92757aee0:'/Users/deepfreeze/Library/Developer/Xcode/Archives/2026-02-20/NotesGary 2026-02-20, 7.07 AM.xcarchive/Products/Applications/NotesGary.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x92583e940; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0x90e8d4780; name='Apple Development: Gary Makinson (2384NMCZP7)', hash='2F8EE6D779DC8A1F852DF13ECDC3B1D2F83F693B', serialNumber='3A5A56727799CA645F609DC3901374B', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2026-02-20 12:43:51 +0000''>', entitlements='{
+    "application-identifier" = "5BL65VP9DR.ravelight.NotesGary";
+    "aps-environment" = development;
+    "com.apple.developer.icloud-container-identifiers" =     (
+        "iCloud.ravelight.NotesGary"
+    );
+    "com.apple.developer.icloud-services" =     (
+        CloudKit
+    );
+    "com.apple.developer.team-identifier" = 5BL65VP9DR;
+    "com.apple.developer.ubiquity-kvstore-identifier" = "5BL65VP9DR.ravelight.NotesGary";
+    "get-task-allow" = 1;
+}', teamID='5BL65VP9DR', identifier='ravelight.NotesGary', executablePath='<DVTFilePath:0x9275783c0:'/Users/deepfreeze/Library/Developer/Xcode/Archives/2026-02-20/NotesGary 2026-02-20, 7.07 AM.xcarchive/Products/Applications/NotesGary.app/NotesGary'>', hardenedRuntime='0'>'> are: {
+    "application-identifier" = "5BL65VP9DR.ravelight.NotesGary";
+    "aps-environment" = development;
+    "com.apple.developer.icloud-container-environment" = Development;
+    "com.apple.developer.icloud-container-identifiers" =     (
+        "iCloud.ravelight.NotesGary"
+    );
+    "com.apple.developer.icloud-services" =     (
+        CloudKit
+    );
+    "com.apple.developer.team-identifier" = 5BL65VP9DR;
+    "com.apple.developer.ubiquity-kvstore-identifier" = "5BL65VP9DR.ravelight.NotesGary";
+    "get-task-allow" = 1;
+}
+2026-02-20 15:08:17 +0000  Writing entitlements for <IDEDistributionItem: 0x92583c720; bundleID='ravelight.NotesGary', path='<DVTFilePath:0x92757aee0:'/Users/deepfreeze/Library/Developer/Xcode/Archives/2026-02-20/NotesGary 2026-02-20, 7.07 AM.xcarchive/Products/Applications/NotesGary.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x92583e940; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0x90e8d4780; name='Apple Development: Gary Makinson (2384NMCZP7)', hash='2F8EE6D779DC8A1F852DF13ECDC3B1D2F83F693B', serialNumber='3A5A56727799CA645F609DC3901374B', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2026-02-20 12:43:51 +0000''>', entitlements='{
+    "application-identifier" = "5BL65VP9DR.ravelight.NotesGary";
+    "aps-environment" = development;
+    "com.apple.developer.icloud-container-identifiers" =     (
+        "iCloud.ravelight.NotesGary"
+    );
+    "com.apple.developer.icloud-services" =     (
+        CloudKit
+    );
+    "com.apple.developer.team-identifier" = 5BL65VP9DR;
+    "com.apple.developer.ubiquity-kvstore-identifier" = "5BL65VP9DR.ravelight.NotesGary";
+    "get-task-allow" = 1;
+}', teamID='5BL65VP9DR', identifier='ravelight.NotesGary', executablePath='<DVTFilePath:0x9275783c0:'/Users/deepfreeze/Library/Developer/Xcode/Archives/2026-02-20/NotesGary 2026-02-20, 7.07 AM.xcarchive/Products/Applications/NotesGary.app/NotesGary'>', hardenedRuntime='0'>'> to: /var/folders/8_/kbfq8rvn1k3d80hzpp6z6psr0000gn/T/XcodeDistPipeline.~~~1BfRWF/entitlements~~~yzLrZa
+2026-02-20 15:08:17 +0000  invoking codesign: <NSConcreteTask: 0x92439c050; launchPath='/usr/bin/codesign', arguments='(
+    "-f",
+    "-s",
+    2F8EE6D779DC8A1F852DF13ECDC3B1D2F83F693B,
+    "--entitlements",
+    "/var/folders/8_/kbfq8rvn1k3d80hzpp6z6psr0000gn/T/XcodeDistPipeline.~~~1BfRWF/entitlements~~~yzLrZa",
+    "--preserve-metadata=identifier,flags,runtime,launch-constraints,library-constraints",
+    "--generate-entitlement-der",
+    "--strip-disallowed-xattrs",
+    "-vvv",
+    "/var/folders/8_/kbfq8rvn1k3d80hzpp6z6psr0000gn/T/XcodeDistPipeline.~~~1BfRWF/Root/Payload/NotesGary.app"
+)'>
+2026-02-20 15:08:17 +0000  codesign output: /var/folders/8_/kbfq8rvn1k3d80hzpp6z6psr0000gn/T/XcodeDistPipeline.~~~1BfRWF/Root/Payload/NotesGary.app: replacing existing signature
+/var/folders/8_/kbfq8rvn1k3d80hzpp6z6psr0000gn/T/XcodeDistPipeline.~~~1BfRWF/Root/Payload/NotesGary.app: signed app bundle with Mach-O thin (arm64) [ravelight.NotesGary]
+2026-02-20 15:08:17 +0000  Processing step: IDEDistributionZipODRItemStep
+2026-02-20 15:08:17 +0000  Skipping step: IDEDistributionZipODRItemStep because it said so
+2026-02-20 15:08:17 +0000  Processing step: IDEDistributionCreateIPAStep
+2026-02-20 15:08:17 +0000  Running /usr/bin/ditto '-V' '-c' '-k' '--norsrc' '/var/folders/8_/kbfq8rvn1k3d80hzpp6z6psr0000gn/T/XcodeDistPipeline.~~~1BfRWF/Root' '/var/folders/8_/kbfq8rvn1k3d80hzpp6z6psr0000gn/T/XcodeDistPipeline.~~~1BfRWF/Packages/NotesGary.ipa'
+2026-02-20 15:08:17 +0000  >>> Copying /var/folders/8_/kbfq8rvn1k3d80hzpp6z6psr0000gn/T/XcodeDistPipeline.~~~1BfRWF/Root 
+2026-02-20 15:08:17 +0000  copying file ./Payload/NotesGary.app/_CodeSignature/CodeResources ... 
+2026-02-20 15:08:17 +0000  2775 bytes for ./Payload/NotesGary.app/_CodeSignature/CodeResources
+2026-02-20 15:08:17 +0000  copying file ./Payload/NotesGary.app/NotesGary ... 
+2026-02-20 15:08:17 +0000  302496 bytes for ./Payload/NotesGary.app/NotesGary
+2026-02-20 15:08:17 +0000  copying file ./Payload/NotesGary.app/AppIcon60x60@2x.png ... 
+2026-02-20 15:08:17 +0000  10314 bytes for ./Payload/NotesGary.app/AppIcon60x60@2x.png
+2026-02-20 15:08:17 +0000  copying file ./Payload/NotesGary.app/Assets.car ... 
+2026-02-20 15:08:18 +0000  6806584 bytes for ./Payload/NotesGary.app/Assets.car
+2026-02-20 15:08:18 +0000  copying file ./Payload/NotesGary.app/AppIcon76x76@2x~ipad.png ... 
+2026-02-20 15:08:18 +0000  16332 bytes for ./Payload/NotesGary.app/AppIcon76x76@2x~ipad.png
+2026-02-20 15:08:18 +0000  copying file ./Payload/NotesGary.app/embedded.mobileprovision ... 
+2026-02-20 15:08:18 +0000  44217 bytes for ./Payload/NotesGary.app/embedded.mobileprovision
+2026-02-20 15:08:18 +0000  copying file ./Payload/NotesGary.app/Info.plist ... 
+2026-02-20 15:08:18 +0000  1519 bytes for ./Payload/NotesGary.app/Info.plist
+2026-02-20 15:08:18 +0000  copying file ./Payload/NotesGary.app/PkgInfo ... 
+2026-02-20 15:08:18 +0000  8 bytes for ./Payload/NotesGary.app/PkgInfo
+2026-02-20 15:08:18 +0000  /usr/bin/ditto exited with 0
+2026-02-20 15:08:18 +0000  Processing step: IDEDistributionAppStoreInformationStep
+2026-02-20 15:08:18 +0000  Skipping step: IDEDistributionAppStoreInformationStep because it said so
+2026-02-20 15:08:18 +0000  Processing step: IDEDistributionGenerateProcessedDistributionItems
+2026-02-20 15:08:18 +0000  IDEDistributionItem init <DVTFilePath:0x92583f360:'/var/folders/8_/kbfq8rvn1k3d80hzpp6z6psr0000gn/T/XcodeDistPipeline.~~~1BfRWF/Root/Payload/NotesGary.app'>
+2026-02-20 15:08:18 +0000  Processing step: IDEDistributionCreateManifestStep
