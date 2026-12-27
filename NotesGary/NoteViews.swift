@@ -36,8 +36,9 @@ struct NoteDetailView: View {
                 if let drawing = note.drawing { DrawingImage(data: drawing) }
                 if !note.content.isEmpty { copyButton(note) }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: 720, alignment: .leading)
             .padding()
+            .frame(maxWidth: .infinity)
         }
         .background(Color(hex: note.colorHex).opacity(0.1))
         .navigationBarTitleDisplayMode(.inline)
@@ -47,7 +48,7 @@ struct NoteDetailView: View {
                     Label(note.isPinned ? "Unpin" : "Pin", systemImage: note.isPinned ? "pin.fill" : "pin")
                 }
                 Button { noteToDelete = note } label: { Label("Delete", systemImage: "trash") }
-                Button("Edit") { isEditing = true }
+                Button("Edit") { isEditing = true }.keyboardShortcut("e")
             }
         }
         .sheet(isPresented: $isEditing) { NoteEditorView(note: note) }
@@ -156,7 +157,7 @@ struct NoteEditorView: View {
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", action: save).disabled(isBlank || !hasChanges)
+                    Button("Save", action: save).keyboardShortcut("s").disabled(isBlank || !hasChanges)
                 }
             }
             .alert("Discard your changes?", isPresented: $confirmingDiscard) {

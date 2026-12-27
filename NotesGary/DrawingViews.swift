@@ -34,6 +34,7 @@ struct DrawingEditor: View {
     @Binding var data: Data?
     @Environment(\.dismiss) private var dismiss
     @State private var drawing: PKDrawing
+    @State private var tool: PKTool = PKInkingTool(.pen, color: .black, width: 4)
 
     init(data: Binding<Data?>) {
         _data = data
@@ -42,8 +43,13 @@ struct DrawingEditor: View {
 
     var body: some View {
         NavigationStack {
-            DrawingCanvas(drawing: $drawing)
-                .ignoresSafeArea(edges: .bottom)
+            VStack(spacing: 0) {
+                #if targetEnvironment(macCatalyst)
+                MacDrawingTools(tool: $tool)
+                #endif
+                DrawingCanvas(drawing: $drawing, tool: tool)
+                    .ignoresSafeArea(edges: .bottom)
+            }
                 .navigationTitle("Drawing")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -61,11 +67,65 @@ struct DrawingEditor: View {
     }
 }
 
+#if targetEnvironment(macCatalyst)
+/// Pens and an eraser for the Mac, which doesn't have Apple's floating tool palette.
+private struct MacDrawingTools: View {
+    @Binding var tool: PKTool
+    @State private var selected = "Black"
+
+    private struct Ink: Identifiable {
+        let name: String
+        let color: UIColor
+        var id: String { name }
+    }
+
+    private static let inks = [
+        Ink(name: "Black", color: .black), Ink(name: "Red", color: .systemRed),
+        Ink(name: "Blue", color: .systemBlue), Ink(name: "Green", color: .systemGreen),
+    ]
+
+    var body: some View {
+        HStack(spacing: 16) {
+            ForEach(Self.inks) { ink in
+                button(ink.name, tool: PKInkingTool(.pen, color: ink.color, width: 4)) {
+                    Circle().fill(Color(uiColor: ink.color)).frame(width: 24, height: 24)
+                }
+            }
+            button("Highlighter", tool: PKInkingTool(.marker, color: .systemYellow, width: 20)) {
+                Image(systemName: "highlighter")
+            }
+            button("Eraser", tool: PKEraserTool(.vector)) {
+                Image(systemName: "eraser")
+            }
+        }
+        .padding(8)
+    }
+
+    private func button(_ name: String, tool newTool: PKTool, @ViewBuilder label: () -> some View) -> some View {
+        Button {
+            selected = name
+            tool = newTool
+        } label: {
+            label()
+                .padding(6)
+                .background(selected == name ? Color.secondary.opacity(0.3) : .clear, in: Circle())
+        }
+        .buttonStyle(.plain)
+        .help(name)
+        .accessibilityLabel(name)
+        .accessibilityAddTraits(selected == name ? .isSelected : [])
+    }
+}
+#endif
+
 private struct DrawingCanvas: UIViewRepresentable {
     @Binding var drawing: PKDrawing
+    /// Only used on the Mac; elsewhere Apple's tool palette sets the tool.
+    let tool: PKTool
 
     /// Brings up the pen and eraser palette once the canvas is on screen.
     final class Canvas: PKCanvasView {
+        #if !targetEnvironment(macCatalyst)
         let toolPicker = PKToolPicker()
 
         override func didMoveToWindow() {
@@ -75,6 +135,7 @@ private struct DrawingCanvas: UIViewRepresentable {
             toolPicker.setVisible(true, forFirstResponder: self)
             becomeFirstResponder()
         }
+        #endif
     }
 
     final class Coordinator: NSObject, PKCanvasViewDelegate {
@@ -98,5 +159,9 @@ private struct DrawingCanvas: UIViewRepresentable {
         return canvas
     }
 
-    func updateUIView(_ canvas: Canvas, context: Context) {}
+    func updateUIView(_ canvas: Canvas, context: Context) {
+        #if targetEnvironment(macCatalyst)
+        canvas.tool = tool
+        #endif
+    }
 }

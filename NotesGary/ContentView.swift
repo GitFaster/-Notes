@@ -5,15 +5,13 @@ struct ContentView: View {
     @EnvironmentObject private var store: NotesStore
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("noteSort") private var sort: NoteSort = .edited
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var folder: String?
+    @State private var path: [String] = []
+    @State private var compactColumn: NavigationSplitViewColumn = .detail
     @State private var search = ""
     @State private var newNote: NewNote?
     @State private var noteToDelete: Note?
-
-    private enum NewNote: String, Identifiable {
-        case text, drawing
-        var id: String { rawValue }
-    }
 
     /// Falls back to all notes if the chosen folder no longer exists.
     private var currentFolder: String? {
@@ -25,58 +23,109 @@ struct ContentView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    SyncStatus()
-                    if !store.library.folders.isEmpty { folderBar }
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 16)], spacing: 16) {
-                        ForEach(notes) { card($0) }
-                    }
-                }
-                .padding()
-            }
-            .overlay { if notes.isEmpty { emptyMessage } }
-            .refreshable { await store.sync() }
-            .searchable(text: $search, prompt: "Search notes")
-            .navigationTitle("Notes")
-            .navigationDestination(for: String.self) { NoteDetailView(noteID: $0) }
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Menu {
-                        Picker("Sort by", selection: $sort) {
-                            ForEach(NoteSort.allCases) { Text($0.rawValue).tag($0) }
-                        }
-                    } label: {
-                        Label("Sort", systemImage: "arrow.up.arrow.down")
-                    }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        Button { newNote = .text } label: { Label("New note", systemImage: "square.and.pencil") }
-                        Button { newNote = .drawing } label: { Label("New drawing", systemImage: "scribble") }
-                    } label: {
-                        Label("Add", systemImage: "plus")
-                    } primaryAction: {
-                        newNote = .text
-                    }
-                }
-            }
-            .sheet(item: $newNote) { kind in
-                NoteEditorView(folder: currentFolder ?? "", startWithDrawing: kind == .drawing)
-            }
-            .confirmsDelete(of: $noteToDelete)
-            .alert("Storage problem", isPresented: Binding(
-                get: { store.storageProblem != nil },
-                set: { if !$0 { store.storageProblem = nil } }
-            )) {
-                Button("OK") {}
-            } message: {
-                Text(store.storageProblem ?? "")
+        NavigationSplitView(preferredCompactColumn: $compactColumn) {
+            sidebar
+        } detail: {
+            NavigationStack(path: $path) {
+                noteGrid
+                    .navigationDestination(for: String.self) { NoteDetailView(noteID: $0) }
             }
         }
-        .onChange(of: scenePhase, initial: true) { _, phase in
-            if phase == .active { Task { await store.sync() } }
+        .focusedSceneValue(\.createNote) { newNote = $0 }
+        .sheet(item: $newNote) { kind in
+            NoteEditorView(folder: currentFolder ?? "", startWithDrawing: kind == .drawing)
+        }
+        .confirmsDelete(of: $noteToDelete)
+        .alert("Storage problem", isPresented: Binding(
+            get: { store.storageProblem != nil },
+            set: { if !$0 { store.storageProblem = nil } }
+        )) {
+            Button("OK") {}
+        } message: {
+            Text(store.storageProblem ?? "")
+        }
+        .task(id: scenePhase) {
+            // Sync on opening, then regularly: a Mac window can stay open for days.
+            guard scenePhase == .active else { return }
+            while !Task.isCancelled {
+                await syncNow()
+                try? await Task.sleep(for: .seconds(120))
+            }
+        }
+    }
+
+    /// Runs separately from the calling view, so a redraw can't cancel a sync halfway.
+    private func syncNow() async {
+        await Task { await store.sync() }.value
+    }
+
+    // MARK: Folder list (always visible on Mac and iPad, one step back on iPhone)
+
+    private var sidebar: some View {
+        List {
+            sidebarRow("All Notes", icon: "note.text", value: nil, count: store.library.notes.count)
+            if !store.library.folders.isEmpty {
+                Section("Folders") {
+                    ForEach(store.library.folders, id: \.self) { name in
+                        sidebarRow(name, icon: "folder", value: name,
+                                   count: store.library.notes.filter { $0.folder == name }.count)
+                    }
+                }
+            }
+        }
+        .listStyle(.sidebar)
+        .navigationTitle("Folders")
+    }
+
+    private func sidebarRow(_ name: String, icon: String, value: String?, count: Int) -> some View {
+        let isSelected = currentFolder == value
+        return Button {
+            folder = value
+            path = []
+            compactColumn = .detail
+        } label: {
+            HStack {
+                Label(name, systemImage: icon)
+                Spacer()
+                Text("\(count)").foregroundStyle(.secondary)
+            }
+            .fontWeight(isSelected ? .semibold : .regular)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    // MARK: Notes
+
+    private var noteGrid: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                SyncStatus()
+                if sizeClass == .compact && !store.library.folders.isEmpty { folderBar }
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 16)], spacing: 16) {
+                    ForEach(notes) { card($0) }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
+        }
+        .overlay { if notes.isEmpty { emptyMessage } }
+        .refreshable { await syncNow() }
+        .searchable(text: $search, prompt: "Search notes")
+        .navigationTitle(currentFolder ?? "All Notes")
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Menu {
+                    Picker("Sort by", selection: $sort) {
+                        ForEach(NoteSort.allCases) { Text($0.rawValue).tag($0) }
+                    }
+                } label: {
+                    Label("Sort", systemImage: "arrow.up.arrow.down")
+                }
+                Button { newNote = .drawing } label: { Label("New drawing", systemImage: "scribble") }
+                Button { newNote = .text } label: { Label("New note", systemImage: "square.and.pencil") }
+            }
         }
     }
 

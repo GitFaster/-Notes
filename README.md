@@ -1,6 +1,7 @@
 # NotesGary
 
-A notes app for iPhone and iPad (it shows up as "NoteApps" on the home screen).
+A notes app for iPhone, iPad and Mac (it shows up as "NoteApps").
+Needs iOS/iPadOS 17 or macOS 14, or newer.
 
 - Write notes, or sketch with a finger or Apple Pencil
 - Sort them into folders, give them colors, pin the important ones to the top
@@ -10,7 +11,11 @@ A notes app for iPhone and iPad (it shows up as "NoteApps" on the home screen).
 
 ## Running it
 
-Open `NotesGary.xcodeproj` in Xcode, pick your iPhone or a simulator, and press Run.
+Open `NotesGary.xcodeproj` in Xcode, pick your iPhone, iPad, a simulator, or
+**My Mac (Mac Catalyst)** at the top, and press Run.
+
+Shortcuts on Mac, or iPad with a keyboard: ⌘N new note, ⇧⌘N new drawing, ⌘E edit, ⌘S save,
+⌘R sync.
 
 **Before releasing through TestFlight or the App Store:** folders and drawings use two new
 iCloud fields, `folder` and `drawing`. Run the app from Xcode and save one note that has both
