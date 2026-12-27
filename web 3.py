@@ -22,10 +22,11 @@ from flask import send_from_directory
 # Configuration (hardcoded with fallback to .env)
 ###############################################################################
 
-CONTACT_EMAIL = "contact@pixenik.art"
+CONTACT_EMAIL = "shamecore@icloud.com"  # shown on the site; receives contact messages
+SENDER_EMAIL = "contact@pixenik.art"  # mailbox the site sends from
 
 # SMTP (PrivateEmail via Namecheap)
-SMTP_USER = os.getenv("SMTP_USER", CONTACT_EMAIL)
+SMTP_USER = os.getenv("SMTP_USER", SENDER_EMAIL)
 SMTP_PASS = os.getenv("SMTP_PASS", "")  # set on the server, never in code
 SMTP_SERVER = os.getenv("SMTP_SERVER", "mail.privateemail.com")
 SMTP_PORT = int(os.getenv("SMTP_PORT", 465))
@@ -84,7 +85,7 @@ def send_email(name: str, sender_email: str, message: str) -> None:
      
      # Main message to you
      msg_to_you = MIMEMultipart()
-     msg_to_you["From"] = CONTACT_EMAIL
+     msg_to_you["From"] = SENDER_EMAIL
      msg_to_you["To"] = CONTACT_EMAIL
      msg_to_you["Subject"] = f"📨 Contact from {name}"
      msg_to_you["Reply-To"] = sender_email  # this allows you to reply directly to user
@@ -101,8 +102,9 @@ def send_email(name: str, sender_email: str, message: str) -> None:
      
      # Optional auto-reply to user
      auto_reply = MIMEMultipart()
-     auto_reply["From"] = CONTACT_EMAIL
+     auto_reply["From"] = SENDER_EMAIL
      auto_reply["To"] = sender_email
+     auto_reply["Reply-To"] = CONTACT_EMAIL
      auto_reply["Subject"] = "Thanks for contacting Pixenik ✨"
      auto_body = f"""
 Hi {name},
@@ -120,7 +122,7 @@ In the meantime, feel free to check out the latest AI art at https://pixenik.art
 
 Warm regards,  
 Gary Makinson  
-contact@pixenik.art
+shamecore@icloud.com
 """
      auto_reply.attach(MIMEText(auto_body.strip(), "plain"))
      
@@ -1640,14 +1642,14 @@ HOME = """
      <p>I build intuitive tools that merge machine intelligence, beautiful design, and seamless UX.</p>
      <div style='display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1.5rem;'>
           <a class='btn-primary' href='https://pixenik.art/gallery' target='_blank' rel='noopener'>Explore Gallery</a>
-          <a class='btn-primary' href='mailto:contact@pixenik.art'>📧 Email Me</a>
+          <a class='btn-primary' href='mailto:shamecore@icloud.com'>📧 Email Me</a>
      </div>
 </section>
 
 <div class='container'>
      <h2 class='section-title'>🌟 Welcome</h2>
      <p><strong>Gary Makinson</strong> is a full‑stack engineer and AI specialist with 8+ years of experience. 
-     If you'd like to collaborate or ask a question, just <a href='mailto:contact@pixenik.art'>email me</a>.</p>
+     If you'd like to collaborate or ask a question, just <a href='mailto:shamecore@icloud.com'>email me</a>.</p>
 
      <h2 class='section-title'>🚀 Featured Projects</h2>
      <ul>
