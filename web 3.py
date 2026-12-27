@@ -26,7 +26,7 @@ CONTACT_EMAIL = "contact@pixenik.art"
 
 # SMTP (PrivateEmail via Namecheap)
 SMTP_USER = os.getenv("SMTP_USER", CONTACT_EMAIL)
-SMTP_PASS = os.getenv("SMTP_PASS", "Disney909@")
+SMTP_PASS = os.getenv("SMTP_PASS", "")  # set on the server, never in code
 SMTP_SERVER = os.getenv("SMTP_SERVER", "mail.privateemail.com")
 SMTP_PORT = int(os.getenv("SMTP_PORT", 465))
 
